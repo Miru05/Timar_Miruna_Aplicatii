@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TimarMirunaLab7.ProductPage">
+
+    <StackLayout Margin="20">
+
+        <Editor Placeholder="Product name"
+                Text="{Binding Description}"
+                HeightRequest="50"/>
+
+        <Grid Margin="0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Text="Save Product"
+                    Clicked="OnSaveButtonClicked"/>
+
+            <Button Text="Delete Product"
+                    Grid.Column="1"
+                    Clicked="OnDeleteButtonClicked"/>
+        </Grid>
+        
+        <Button Text="Add To List"
+                Clicked="OnAddButtonClicked"/>
+
+        <ListView x:Name="listView"
+          ItemsSource="{Binding Products}"
+          Margin="0,20"
+          SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Description}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </StackLayout>
+
+</ContentPage>

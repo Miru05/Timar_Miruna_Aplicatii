@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SQLite;
+using SQLiteNetExtensions.Attributes;
 
 namespace TimarMirunaLab7.Models
 {
@@ -14,5 +15,9 @@ namespace TimarMirunaLab7.Models
         [MaxLength(250), Unique]
         public string Description { get; set; }
         public DateTime Date { get; set; }
+        [ForeignKey(typeof(Shop))]
+        public int ShopID { get; set; }
+        [ManyToOne]
+        public Shop Shop { get; set; }
     }
 }
